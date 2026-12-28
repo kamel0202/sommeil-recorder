@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Sommeil Recorder</string>
+    <string name="app_subtitle">Enregistrez ronflements et paroles pendant votre sommeil.</string>
+
+    <string name="start">Démarrer l\'enregistrement</string>
+    <string name="stop">Arrêter</string>
+    <string name="service_running">● Enregistrement en cours…</string>
+    <string name="service_stopped">Service arrêté</string>
+    <string name="stats_tonight">Cette nuit : %1$d événements · %2$d min enregistrées</string>
+
+    <string name="recordings">Enregistrements</string>
+    <string name="settings">Paramètres</string>
+    <string name="no_recordings">Aucun enregistrement pour le moment.\nLancez l\'enregistrement avant de vous endormir.</string>
+    <string name="recording_default_title">Son nocturne</string>
+
+    <string name="play">Lire</string>
+    <string name="share">Partager</string>
+    <string name="rename">Renommer</string>
+    <string name="delete">Supprimer</string>
+    <string name="delete_confirm">Supprimer cet enregistrement ?</string>
+    <string name="delete_all">Tout supprimer</string>
+    <string name="delete_all_confirm">Supprimer tous les enregistrements ?</string>
+    <string name="share_via">Partager via</string>
+
+    <string name="notif_channel">Enregistrement du sommeil</string>
+    <string name="notif_title">Sommeil Recorder</string>
+    <string name="notif_listening">En écoute… les sons seront enregistrés automatiquement.</string>
+    <string name="notif_events">%1$d événements détectés cette nuit</string>
+
+    <!-- Préférences -->
+    <string name="pref_mode">Mode d\'enregistrement</string>
+    <string name="pref_sensitivity">Sensibilité du micro</string>
+    <string name="pref_trigger">Durée d\'un son avant déclenchement</string>
+    <string name="pref_silence">Durée de silence avant coupure</string>
+    <string name="pref_maxclip">Durée maximale d\'un extrait</string>
+    <string name="pref_autostop">Arrêt automatique après</string>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        app:key="mode"
+        app:title="@string/pref_mode"
+        app:entries="@array/mode_entries"
+        app:entryValues="@array/mode_values"
+        app:defaultValue="voice"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
+
+    <SeekBarPreference
+        android:key="sensitivity"
+        android:title="@string/pref_sensitivity"
+        android:defaultValue="60"
+        android:max="100"
+        app:min="0"
+        app:showSeekBarValue="true"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        app:key="triggerDelay"
+        app:title="@string/pref_trigger"
+        app:entries="@array/seconds_entries"
+        app:entryValues="@array/seconds_values"
+        app:defaultValue="2"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        app:key="silenceDelay"
+        app:title="@string/pref_silence"
+        app:entries="@array/silence_entries"
+        app:entryValues="@array/silence_values"
+        app:defaultValue="6"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        app:key="maxClip"
+        app:title="@string/pref_maxclip"
+        app:entries="@array/minutes_entries"
+        app:entryValues="@array/minutes_values"
+        app:defaultValue="10"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        app:key="autoStopHours"
+        app:title="@string/pref_autostop"
+        app:entries="@array/hours_entries"
+        app:entryValues="@array/hours_values"
+        app:defaultValue="0"
+        app:useSimpleSummaryProvider="true"
+        app:iconSpaceReserved="false" />
+</PreferenceScreen>
