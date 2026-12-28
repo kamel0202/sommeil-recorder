@@ -173,6 +173,7 @@ class RecordingService : Service() {
 
         val samples = ShortArray(samplesCount)
         var out: RandomAccessFile? = null
+        var clipName = ""
         var clipStart = 0L
         var clipDataBytes = 0L
         var loudMs = 0L
@@ -202,7 +203,9 @@ class RecordingService : Service() {
                 if (out == null) {
                     // Pas d'extract en cours : déclenche sur son loud (ou toujours en mode continu)
                     if (continuous || loudMs >= triggerMs) {
-                        val raf = RandomAccessFile(newClipFile(), "rw")
+                        val clipF = newClipFile()
+                        clipName = clipF.name
+                        val raf = RandomAccessFile(clipF, "rw")
                         raf.setLength(44) // réserve l'emplacement de l'en-tête WAV
                         out = raf
                         clipStart = System.currentTimeMillis()
@@ -219,17 +222,17 @@ class RecordingService : Service() {
                     val shouldClose =
                         (!continuous && quietMs >= silenceMs) || elapsed >= maxClipMs
                     if (shouldClose) {
-                        closeClip(out, clipStart, clipDataBytes)
+                        closeClip(out, clipName, clipStart, clipDataBytes)
                         out = null
                     }
                 }
             }
         } catch (t: Throwable) {
-            // Erreur inattendue : on tente de-clôturer proprement dans le finally
+            // Erreur inattendue : on tente de clôturer proprement dans le finally
         } finally {
             runCatching {
                 if (out != null && clipDataBytes >= 64_000) {
-                    closeClip(out, clipStart, clipDataBytes)
+                    closeClip(out, clipName, clipStart, clipDataBytes)
                 } else {
                     out?.close()
                 }
@@ -277,10 +280,9 @@ class RecordingService : Service() {
         out.write(h.array())
     }
 
-    private fun closeClip(out: RandomAccessFile, start: Long, dataBytes: Long) {
+    private fun closeClip(out: RandomAccessFile, name: String, start: Long, dataBytes: Long) {
         runCatching {
             writeWavHeader(out, dataBytes)
-            val name = out.file.name
             out.close()
             if (dataBytes >= 64_000) { // au moins ~2 secondes
                 val durationMs = dataBytes * 1000 / 32
